@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg-light: #fafbfc;
+  --color-bg-dark: #0c0f16;
+  --color-surface-light: #ffffff;
+  --color-surface-dark: #131722;
+  --color-surface-hover-light: #f2f4f7;
+  --color-surface-hover-dark: #1b2030;
+  --color-border-light: #e4e7ec;
+  --color-border-dark: #232838;
+
+  --color-brand-50: #eef1ff;
+  --color-brand-100: #dfe4ff;
+  --color-brand-300: #a9b6ff;
+  --color-brand-500: #4a63e8;
+  --color-brand-600: #2952e3;
+  --color-brand-700: #1f3fc0;
+
+  --color-accent-500: #ff6b4a;
+  --color-accent-600: #ea562f;
+
+  --color-ink-light: #12141a;
+  --color-ink-dark: #e7e9ee;
+  --color-muted-light: #667085;
+  --color-muted-dark: #8a92a6;
+
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
+  --color-warning: #d97706;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-light);
+  color: var(--color-ink-light);
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  background-color: var(--color-bg-dark);
+  color: var(--color-ink-dark);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-border-light);
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background-color: var(--color-border-dark);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.18s ease-out;
+}
+
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.animate-caret-blink {
+  animation: caret-blink 1s step-end infinite;
+}
+
+/* Remote collaborator cursor decorations rendered inside Monaco */
+.remote-cursor-flag {
+  border-left: 2px solid var(--color-brand-500);
+  margin-left: -1px;
+}
+.remote-cursor {
+  background-color: color-mix(in srgb, var(--color-brand-500) 15%, transparent);
+}
