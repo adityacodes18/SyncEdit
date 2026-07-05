@@ -1,0 +1,18 @@
+import { PrismaClient } from '@prisma/client';
+import { env } from './env';
+
+// Prevent multiple PrismaClient instances during hot-reload in development
+declare global {
+  // eslint-disable-next-line no-var
+  var __prisma: PrismaClient | undefined;
+}
+
+export const prisma =
+  global.__prisma ??
+  new PrismaClient({
+    log: env.isProd ? ['error', 'warn'] : ['error', 'warn'],
+  });
+
+if (!env.isProd) {
+  global.__prisma = prisma;
+}
