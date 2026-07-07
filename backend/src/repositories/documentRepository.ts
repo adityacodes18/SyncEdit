@@ -65,8 +65,14 @@ export const documentRepository = {
   },
 
   update: (id: string, data: { title?: string; content?: string }) => {
-    return prisma.document.update({ where: { id }, data });
-  },
+  return prisma.document.update({
+    where: { id },
+    data,
+    include: {
+      owner: { select: { id: true, name: true, email: true, avatar: true } },
+    },
+  });
+},
 
   delete: (id: string) => {
     return prisma.document.delete({ where: { id } });
