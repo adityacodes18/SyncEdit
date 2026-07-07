@@ -1,5 +1,6 @@
 # SyncEdit
-
+name - Aditya Thakran 
+internid - CITS4573
 **A real-time collaborative document editor** — think a lightweight, self-hosted Google Docs for Markdown. Multiple people can open the same document, see each other's cursors and edits live, leave version history behind on every save, and manage access with owner/editor/viewer permissions.
 
 Built as a full-stack TypeScript monorepo: **React 19 + Vite** on the frontend, **Node.js + Express + Socket.io + PostgreSQL/Prisma** on the backend.
